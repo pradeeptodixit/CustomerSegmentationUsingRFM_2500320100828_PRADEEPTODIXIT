@@ -1,0 +1,24 @@
+{
+  "source": "Brazilian E-Commerce Public Dataset by Olist (CC BY-NC-SA 4.0; non-commercial/share-alike conditions apply)",
+  "orders_total": 99441,
+  "delivered_orders": 96478,
+  "customers_unique": 96096,
+  "order_items": 112650,
+  "gross_item_revenue": 13591643.7,
+  "freight_total": 2251909.54,
+  "average_order_value_delivered": 137.04,
+  "average_review_score": 4.086,
+  "late_delivered_orders": 7826,
+  "late_delivery_rate": 8.11,
+  "average_delivery_days": 12.56,
+  "rfm_customers": 93358,
+  "rfm_segments": {
+    "Recent Customers": 22413,
+    "Loyal Customers": 22413,
+    "Needs Attention": 18552,
+    "At Risk": 15050,
+    "Champions": 14930
+  },
+  "market_basket_pairs_min_2_orders": 207,
+  "analysis_note": "Revenue is sum of item prices, not payment totals; no source-level returns/refunds/discount fields are available."
+}

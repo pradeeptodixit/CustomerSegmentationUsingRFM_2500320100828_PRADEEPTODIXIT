@@ -1,0 +1,24 @@
+﻿table,column,type,description_or_rule
+dim_customers,customer_id,TEXT,Unique order-level customer identifier
+dim_customers,customer_unique_id,TEXT,Customer identity across orders
+dim_customers,customer_zip_code_prefix,TEXT,Postal prefix retained as text
+dim_customers,customer_city,TEXT,Source customer city
+dim_customers,customer_state,TEXT,Source state abbreviation
+dim_products,product_id,TEXT,Unique product identifier
+dim_products,product_category_name,TEXT,Original Portuguese category
+dim_products,product_category_name_english,TEXT,Optional English translation
+dim_sellers,seller_id,TEXT,Unique seller identifier
+dim_sellers,seller_zip_code_prefix,TEXT,Postal prefix retained as text
+dim_geolocation,geolocation_zip_code_prefix,TEXT,Aggregated postal-prefix key
+dim_geolocation,latitude_median,REAL,Median valid latitude or NULL
+dim_geolocation,longitude_median,REAL,Median valid longitude or NULL
+dim_date,date_key,INTEGER,YYYYMMDD integer date key
+fact_orders,order_id,TEXT,Unique order identifier
+fact_orders,customer_id,TEXT,Customer dimension foreign key
+fact_orders,order_status,TEXT,Original order status
+fact_order_items,order_item_id,INTEGER,Item sequence within order
+fact_order_items,price_cents,INTEGER,Item price in BRL multiplied by 100 using Decimal
+fact_order_items,freight_value_cents,INTEGER,Freight in BRL multiplied by 100 using Decimal
+fact_payments,payment_value_cents,INTEGER,Payment amount in BRL multiplied by 100 using Decimal
+fact_reviews,review_score,INTEGER,Review score 1 to 5
+data_quality_issues,rule_code,TEXT,Machine-readable quality rule identifier

@@ -1,0 +1,10 @@
+-- CUSTOMER360 Oracle loading outline (template; not executed)
+-- 1) Create external staging tables or use SQL*Loader control files for each CSV.
+-- 2) Keep raw source columns as VARCHAR2 in staging to preserve original representations.
+-- 3) Convert currency with validated decimal arithmetic before inserting integer cents.
+-- 4) Load dimensions before facts to satisfy foreign keys.
+-- 5) Reconcile source row counts and run anti-join checks after each load.
+-- Example SQL*Loader invocation (one control file per source table):
+-- sqlldr USER/PASSWORD@SERVICE control=ctl/olist_customers.ctl log=logs/customers.log
+-- Then curated load should use INSERT INTO ... SELECT ... from STG_* tables.
+-- Do not execute this outline until staging table names and column mappings are confirmed.

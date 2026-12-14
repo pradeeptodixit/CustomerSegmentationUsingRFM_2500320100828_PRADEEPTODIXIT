@@ -1,0 +1,24 @@
+table,column,type,description,example_or_rule
+dim_customers,customer_id,TEXT,Unique customer record identifier,Primary key; links to fact_orders
+dim_customers,customer_unique_id,TEXT,Customer identity shared across multiple customer records,Used as RFM customer grain
+dim_customers,customer_state,TEXT,Brazilian state abbreviation for customer,Two-letter state code
+dim_products,product_id,TEXT,Unique product identifier,Primary key
+dim_products,product_category_name_english,TEXT,Translated product category,May be NULL when translation unavailable
+dim_sellers,seller_id,TEXT,Unique seller identifier,Primary key
+dim_sellers,seller_state,TEXT,Brazilian state abbreviation for seller,Two-letter state code
+dim_date,date_key,INTEGER,Date key in YYYYMMDD format,Primary key
+dim_date,full_date,TEXT/DATE,Calendar date,Unique date
+fact_orders,order_id,TEXT,Unique order identifier,Primary key
+fact_orders,customer_id,TEXT,Customer record placing the order,FK to dim_customers
+fact_orders,order_status,TEXT,Source order status,Preserve source category
+fact_orders,order_purchase_timestamp,TEXT/TIMESTAMP,Timestamp when order was placed,Source timestamp; no timezone assumption
+fact_order_items,order_item_id,INTEGER,Line sequence within an order,Composite key with order_id
+fact_order_items,product_id,TEXT,Product on the order line,FK to dim_products
+fact_order_items,seller_id,TEXT,Seller fulfilling the order line,FK to dim_sellers
+fact_order_items,price_cents,INTEGER,Item price stored as integer minor currency units,Non-negative; divide by 100 for BRL
+fact_order_items,freight_value_cents,INTEGER,Freight value stored as integer minor currency units,Reported separately from item revenue
+fact_payments,payment_type,TEXT,Payment method recorded for payment sequence,Source payment category
+fact_payments,payment_value_cents,INTEGER,Payment amount in integer cents,Non-negative; separate from item revenue
+fact_reviews,review_score,INTEGER,Customer review score,CHECK 1 through 5
+dim_geolocation,geolocation_zip_code_prefix,TEXT,Postal prefix lookup key,Primary key; aggregate lookup
+data_quality_issues,rule_code,TEXT,Identifier for detected data-quality rule,"Exception is logged, not silently dropped"

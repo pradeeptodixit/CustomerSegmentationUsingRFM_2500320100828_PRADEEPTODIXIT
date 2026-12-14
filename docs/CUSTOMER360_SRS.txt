@@ -1,0 +1,109 @@
+CUSTOMER360 — SOFTWARE REQUIREMENTS SPECIFICATION
+Version 1.0 | Prepared for HCL Tech academic project submission
+Project owner: Pradeepto Dixit
+Project selection: Project No. 2 — Customer Segmentation using RFM
+Repository: https://github.com/pradeeptodixit/CustomerSegmentationUsingRFM_2500320100828_PRADEEPTODIXIT
+
+1. INTRODUCTION
+1.1 Purpose
+This SRS defines the functional and non-functional requirements for CUSTOMER360, an e-commerce customer and revenue analytics solution built around RFM (Recency, Frequency, Monetary) segmentation.
+1.2 Scope
+The system integrates the Olist Brazilian e-commerce public dataset, profiles data quality, creates a curated relational model, calculates RFM scores and customer segments, generates SQL/Python analytics, and presents results through Power BI, Excel and a Streamlit application.
+1.3 Problem statement
+E-commerce businesses store customer, order, item, payment and review information across separate records, making it difficult to understand customer value consistently. Without a unified analytical view, teams may struggle to distinguish loyal customers from customers who need attention and to connect customer behaviour with sales and operational performance. CUSTOMER360 integrates the Olist dataset and applies RFM scoring, SQL analysis and dashboard reporting to provide reproducible customer and revenue intelligence.
+1.4 Objectives
+1. Integrate and reconcile the nine supplied Olist CSV tables into a source-preserving analytical database.
+2. Calculate Recency, Frequency and Monetary metrics for each eligible customer identity and assign at least four behavioural segments.
+3. Validate RFM calculations against a manually recomputed sample of 20 customers and reconcile segment counts and revenue.
+4. Deliver repeatable Python and SQL analysis, an interactive Power BI report, an Excel workbook, automated tests and documented business insights.
+1.5 Business questions
+1. How many eligible customers fall into each RFM segment, and what is each segment's share of the customer base?
+2. Which RFM segments contribute the greatest historical item revenue?
+3. How do Recency, Frequency and Monetary distributions differ across the customer segments?
+4. How do order volume and item revenue change over time?
+5. Which product categories and customer states contribute the greatest item revenue?
+
+2. OVERALL DESCRIPTION
+2.1 Product perspective
+A local, reproducible analytical workflow comprising raw CSV sources, Python profiling and transformations, SQLite staging and curated tables, SQL analysis, RFM outputs, and dashboard/report deliverables.
+2.2 User classes
+• Student developer: maintains source code, data preparation, analysis and reports.
+• Academic evaluator: reviews the notebook, SRS, SQL, dashboard, evidence and project presentation.
+• Business analyst: interprets segment sizes, segment revenue and customer behaviour.
+• Dashboard viewer: filters and explores reported KPIs and charts.
+2.3 Assumptions
+• The nine Olist CSV files supplied with the project correspond to the published Brazilian E-Commerce Public Dataset.
+• The supplied customer_unique_id is the customer identity grain for RFM.
+• RFM uses delivered orders only; item price is monetary value and freight is excluded.
+• The snapshot/reference date is one day after the maximum order purchase date in the source.
+• Segment labels are heuristic rules applied to quintile scores, not ground-truth customer classes.
+2.4 Constraints
+• The implemented relational database is SQLite; Oracle scripts supplied in the package are compatibility templates and have not been executed on Oracle.
+• Olist does not provide complete returns/refunds, discount/promotion, cost, marketing exposure or fraud-label fields.
+• The dataset licence supplied with the project is CC BY-NC-SA 4.0; attribution, non-commercial and ShareAlike conditions apply.
+• Customer identifiers are pseudonymous, not guaranteed anonymous.
+• Source timestamps are not assigned an assumed timezone.
+
+3. FUNCTIONAL REQUIREMENTS
+FR1 | Read and profile all nine Olist source CSV files; report row counts and schema. | Critical
+FR2 | Preserve raw source files and source staging tables without destructive edits. | Critical
+FR3 | Create typed customer, product, seller, geolocation and date dimensions plus order, item, payment and review facts. | Critical
+FR4 | Convert monetary values to integer cents using decimal-safe conversion and retain freight/payment measures separately. | Critical
+FR5 | Record detected data-quality exceptions with source, key, rule and severity; do not silently delete rows. | High
+FR6 | Calculate RFM metrics at customer_unique_id grain using delivered orders and a documented snapshot date. | Critical
+FR7 | Assign each eligible customer to one of at least four RFM segments using documented score and label rules. | Critical
+FR8 | Export segment counts, segment revenue, RFM customer detail and reproducible KPI outputs. | Critical
+FR9 | Provide SQL analytical queries, including aggregation and a LAG window-function example. | High
+FR10 | Provide an interactive Power BI report with customer/period slicers and segment-level drill-down capability. | High
+FR11 | Provide an Excel workbook containing analytical worksheets and cross-checkable totals. | Medium
+FR12 | Provide a Python notebook with explanatory Markdown before each code cell, numerical insights and recommendations. | Critical
+FR13 | Run automated tests for duplicate keys, required fields, value ranges, Python/SQL reconciliation and fact-dimension coverage. | Critical
+FR14 | Publish the reviewed source code and documentation in the supplied GitHub repository. | Critical
+
+4. NON-FUNCTIONAL REQUIREMENTS
+NFR1 | Reproducibility | Measurement: Re-running analysis against the same curated database reproduces identical RFM records, segment counts and KPI totals.
+NFR2 | Data integrity | Measurement: SQLite PRAGMA integrity_check returns 'ok'; foreign_key_check returns zero rows.
+NFR3 | Precision | Measurement: All currency measures are represented as integer cents in curated tables; conversions use Decimal-safe logic.
+NFR4 | Traceability | Measurement: All known quality exceptions are retained in a data-quality register with rule identifiers and source context.
+NFR5 | Usability | Measurement: Dashboard slicers change the relevant visuals and KPI context; source attribution is visible.
+NFR6 | Maintainability | Measurement: Pipeline stages are separated into scripts, SQL files, tests and documented configuration.
+NFR7 | Portability | Measurement: The local project runs with Python 3.10+ and dependencies listed in requirements.txt; SQLite is bundled with Python.
+NFR8 | Privacy | Measurement: No authentication secrets are embedded in the project; customer IDs are pseudonymous dataset identifiers and should not be treated as anonymised personal data.
+NFR9 | Performance | Measurement: The prebuilt SQLite database and generated outputs should open locally on a standard student laptop; runtime depends on disk and memory.
+NFR10 | Auditability | Measurement: The 20-customer RFM check reproduces exported recency, frequency, monetary values and segment labels for every checked row.
+
+5. DATA REQUIREMENTS
+5.1 Source dataset
+Brazilian E-Commerce Public Dataset by Olist (Kaggle); nine CSV files: customers, geolocation, orders, order items, payments, reviews, products, sellers and product-category translation.
+5.2 Source and curated volumes
+The nine staging inputs contain 569,774 rows in total. Curated counts include 99,441 customers, 32,951 products, 3,095 sellers, 19,015 geolocation-prefix aggregates, 1,314 dates, 99,441 orders, 112,650 order items, 103,886 payment rows and 99,224 review rows. A data-quality register contains 444 recorded exceptions.
+5.3 Key fields
+Customer identity: customer_unique_id. RFM fields: recency_days, frequency, monetary_cents, R_score, F_score, M_score and segment. Fact keys are order_id, (order_id, order_item_id), (order_id, payment_sequential) and (review_id, order_id).
+5.4 RFM definition
+Recency = whole days between the snapshot date and the latest delivered-order purchase timestamp; lower recency is better. Frequency = distinct delivered orders per customer_unique_id. Monetary = sum of order-item price in cents for delivered orders. Each R, F and M dimension is scored 1–5 using quintile ranking with deterministic first-rank tie handling. Segment mapping: Champions (R≥4 and F≥4); Loyal Customers (F≥4); Recent Customers (R≥4); At Risk (R≤2 and F≤2); otherwise Needs Attention.
+5.5 Monetary rules
+Item price, freight and payment value are separate. Item-price revenue is not profit or net revenue. Money is stored in integer cents after decimal-safe conversion.
+5.6 Data dictionary
+See docs/data_dictionary_submission.csv and docs/data_dictionary.md.
+
+6. ACCEPTANCE CRITERIA
+AC1. All nine source tables are represented in the staging layer and total 569,774 rows.
+AC2. Curated database integrity_check is 'ok' and foreign_key_check returns zero violations.
+AC3. Every eligible customer is assigned exactly one segment; the result contains five non-empty segments (therefore at least four).
+AC4. RFM customer export contains 93,358 customer identities.
+AC5. Independent recalculation of RFM values and labels matches the exported values for the 20-customer manual check sample: 20/20 PASS.
+AC6. Segment counts and item revenue are reported in the dashboard and submission report.
+AC7. Automated project test record reports 8 tests passed; rerun locally using python -m pytest -q before evaluation.
+AC8. Power BI report contains three exported report pages; project QA documentation records review of Year and Customer State slicers.
+AC9. Excel workbook contains five worksheets.
+AC10. Python notebook contains the complete analytical workflow and explanatory Markdown sections.
+AC11. The SRS contains the supplied GitHub repository URL: https://github.com/pradeeptodixit/CustomerSegmentationUsingRFM_2500320100828_PRADEEPTODIXIT
+AC12. Oracle templates are supplied but are not represented as Oracle-tested deliverables; Oracle execution remains an external validation step.
+AC13. A demo video is a listed project-list deliverable but no recorded demo video was present in the supplied archive; a recording checklist/script is included.
+
+7. INTERFACES AND OPERATING ENVIRONMENT
+Python 3.10+, pandas, NumPy, Matplotlib, SQLite, Jupyter Notebook, Excel, Power BI Desktop and Streamlit. See requirements.txt and README.md for setup and execution.
+8. LIMITATIONS AND EXCLUSIONS
+No claims are made about actual return rates, refunds, discounts, profit, marketing attribution, inventory or fraud because the supplied Olist tables do not provide the required complete labels/fields. Product-pair metrics are descriptive co-occurrences, not causal recommendations.
+9. REPOSITORY
+https://github.com/pradeeptodixit/CustomerSegmentationUsingRFM_2500320100828_PRADEEPTODIXIT

@@ -1,0 +1,50 @@
+erDiagram
+    DIM_CUSTOMERS ||--o{ FACT_ORDERS : places
+    DIM_DATE ||--o{ FACT_ORDERS : purchase_date
+    FACT_ORDERS ||--o{ FACT_ORDER_ITEMS : contains
+    DIM_PRODUCTS ||--o{ FACT_ORDER_ITEMS : describes
+    DIM_SELLERS ||--o{ FACT_ORDER_ITEMS : fulfils
+    FACT_ORDERS ||--o{ FACT_PAYMENTS : paid_by
+    FACT_ORDERS ||--o{ FACT_REVIEWS : receives
+    DIM_CUSTOMERS {
+        string customer_id PK
+        string customer_unique_id
+        string customer_state
+    }
+    DIM_PRODUCTS {
+        string product_id PK
+        string product_category_name_english
+    }
+    DIM_SELLERS {
+        string seller_id PK
+        string seller_state
+    }
+    DIM_DATE {
+        int date_key PK
+        date full_date
+        int year
+        int month
+    }
+    FACT_ORDERS {
+        string order_id PK
+        string customer_id FK
+        int purchase_date_key FK
+        string order_status
+    }
+    FACT_ORDER_ITEMS {
+        string order_id PK,FK
+        int order_item_id PK
+        string product_id FK
+        string seller_id FK
+        int price_cents
+    }
+    FACT_PAYMENTS {
+        string order_id PK,FK
+        int payment_sequential PK
+        int payment_value_cents
+    }
+    FACT_REVIEWS {
+        string review_id PK
+        string order_id FK
+        int review_score
+    }
