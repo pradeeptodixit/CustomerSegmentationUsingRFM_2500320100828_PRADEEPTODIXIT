@@ -1,0 +1,18 @@
+CUSTOMER360 — RFM RESCORING REPORT
+Population: supplied customer-level RFM export
+Customer key: customer_unique_id
+Eligible order scope: delivered orders
+Snapshot date in source export: 2018-08-30
+Frequency: distinct delivered orders
+Monetary: item prices; freight excluded
+Scoring: average percentile rank; identical values share scores
+Customers: 93,358
+Delivered orders (sum Frequency): 96,478
+One-order customers: 90,557
+Repeat customers: 2,801
+Non-empty segments: 6
+RFM item-price revenue: R$ 13,221,498.11
+Tie checks: PASS for Recency, Frequency and Monetary.
+All scores in 1–5; all customers assigned one non-null segment.
+
+Evidence limitation: rescoring uses the supplied customer-level export. The raw Olist CSVs and SQLite database were not included, so transaction-level ETL and raw-source 20-customer hand recomputation were not rerun. The sample CSV is not claimed as a raw-data hand audit.

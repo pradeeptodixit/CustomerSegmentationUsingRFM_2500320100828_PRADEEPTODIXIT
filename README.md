@@ -1,53 +1,40 @@
 # CUSTOMER360 — Intelligent Customer Segmentation & Revenue Intelligence
 
-**Selected project:** Project No. 2 — Customer Segmentation using RFM (Retail and e-commerce)
-**Project owner:** Pradeepto Dixit
-**GitHub repository:** https://github.com/pradeeptodixit/CustomerSegmentationUsingRFM_2500320100828_PRADEEPTODIXIT
+**Selected assignment:** Project No. 2 — Customer Segmentation using RFM
+**Domain:** Retail and e-commerce
+**Owner:** Pradeepto Dixit
+**Repository:** https://github.com/pradeeptodixit/CustomerSegmentationUsingRFM_2500320100828_PRADEEPTODIXIT
 
-## Project overview
-CUSTOMER360 integrates the Brazilian E-Commerce Public Dataset by Olist into a source-preserving SQLite staging layer and a typed curated analytical model. Python and SQL are used for data engineering and RFM/customer analytics. Excel, Power BI and Streamlit provide reporting routes.
+CUSTOMER360 analyses the Brazilian E-Commerce Public Dataset by Olist using Python, SQLite/SQL, RFM scoring and dashboard/report assets.
 
-## Main deliverables
-- `CUSTOMER360_Analysis.ipynb` — complete analytical notebook with explanatory Markdown, RFM calculation, visualizations, manual 20-customer validation and final insights.
-- `docs/CUSTOMER360_SRS.docx` / `docs/CUSTOMER360_SRS.pdf` — separate Software Requirements Specification.
-- `docs/CUSTOMER360_Project_Synopsis.docx` / PDF — project synopsis.
-- `presentation/CUSTOMER360_HCL_Presentation.pptx` / PDF — presentation.
-- `data/processed/customer360.db` — SQLite staging and curated database.
-- `reports/CUSTOMER360_Analytics.xlsx` — five-sheet analytical workbook.
-- `reports/CUSTOMER360_PowerBI_Report.pbix` and PDF export — three-page Power BI report.
-- `oracle/` — Oracle-compatible DDL, loading outline, views and query templates. These are not Oracle-tested.
-- `reports/rfm_manual_check_20_customers.csv` — independent sample validation.
-- `submission/ACCEPTANCE_TRACEABILITY.csv` — project-list compliance status.
+## Main assets
+- `src/` — profiling, ingestion, quality and RFM scripts.
+- `CUSTOMER360_Analysis.ipynb` — analytical notebook.
+- `sql/` — SQLite schema and queries.
+- `oracle/` — Oracle-compatible DDL, loading outline, views, queries and NTILE example templates (**not Oracle-executed**).
+- `app/streamlit_app.py` — database-backed executive dashboard source.
+- `app/rfm_dashboard.py` — standalone interactive RFM dashboard using committed RFM exports (filters, KPIs, segment charts and customer detail).
+- `diagrams/` — architecture and ER assets.
+- `reports/rfm/` — customer RFM export, segment summary, 20-customer sample, run report and formatted Excel analysis workbook.
+- `reports/`, `presentation/`, `docs/`, `tests/`, `submission/` — reports, slides, documentation, tests and traceability.
 
-## Dataset
-Brazilian E-Commerce Public Dataset by Olist (Kaggle), nine CSV files. The supplied project identifies the licence as CC BY-NC-SA 4.0. Attribution, non-commercial and ShareAlike conditions apply. Verify the current source-page licence before redistribution or commercial use.
+## RFM rescore from supplied customer-level export
+93,358 customer identities; Frequency sum 96,478 delivered orders; six non-empty segments; delivered-order item-price revenue R$13,221,498.11. Average percentile ranks ensure equal values receive equal scores. See `docs/RFM_METHODOLOGY_AND_VALIDATION.md`.
 
-## Verified project facts
-- 569,774 source/staging rows across nine inputs.
-- 99,441 orders; 112,650 order items; 96,096 customer identities in the customer dimension.
-- 93,358 customer identities included in the delivered-order RFM population.
-- Five non-empty RFM segments; 20-customer independent recomputation sample included.
-- Item-price revenue: R$13,591,643.70; freight and payment totals are separate.
-- Data-quality register: 444 exceptions.
-- SQLite integrity check: `ok`; foreign-key check: zero violations.
-- Supplied automated test report: 8 tests passed.
+The 20-customer sample was independently reconciled against the original local SQLite database: all 20 records passed. The raw Olist CSVs and SQLite database are intentionally excluded from this public source package. Full transaction-level ETL and database-dependent tests require the original local data and database.
 
-## Local run (PowerShell)
+## Dashboard/platform status
+A standalone interactive Streamlit RFM dashboard and a Power BI PDF report export are included. Run the RFM dashboard with `python -m streamlit run app/rfm_dashboard.py`. The uploaded repository ZIP does not contain a Power BI `.pbix` file or a separate Excel analysis workbook. Oracle scripts are templates and have not been executed. A demo-video script is included, but no recorded video is included.
+
+## Limitations
+The Olist source does not provide complete returns/refunds, discounts/promotions, costs/profit, marketing attribution, inventory or fraud labels. Cancelled orders are not treated as refunds. Item-price revenue is not net revenue or profit.
+
+## Local run
+With the original local database and data present:
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python -m pytest -q
-jupyter notebook CUSTOMER360_Analysis.ipynb
-streamlit run app\streamlit_app.py
+.\.venv\Scripts\python.exe src\build_rfm_analysis.py
+.\.venv\Scripts\python.exe -m pytest tests\test_rfm_scoring.py -q
 ```
-The supplied database is already populated. Do not rerun the curated population script against a non-empty curated layer.
+Database-dependent tests require `data/processed/customer360.db`, not included in this source-only archive.
 
-## Scope limitations
-The Olist source does not contain complete returns/refunds, discount/promotions, costs, profit, marketing campaign attribution, inventory or fraud labels. These analyses are not claimed. Item-price revenue is not profit or net revenue. RFM labels are heuristic quintile-based segments.
-
-## Important completion notes
-- Oracle scripts in `oracle/` are templates; Oracle execution is not claimed.
-- The Power BI PDF export is included; demonstrate the report interactions in the PBIX during evaluation.
-- The project-list requires a demo video; a recording script is included in `submission/DEMO_VIDEO_SCRIPT.md`, but a video recording must still be made.
-- GitHub publication must be verified after the repository is populated.
+Dataset attribution: Brazilian E-Commerce Public Dataset by Olist (Kaggle). The supplied project identifies CC BY-NC-SA 4.0; verify current licence terms before redistribution or commercial use.

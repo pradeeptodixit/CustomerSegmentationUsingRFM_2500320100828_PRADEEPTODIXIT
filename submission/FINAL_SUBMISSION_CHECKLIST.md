@@ -1,18 +1,21 @@
-# HCL Tech submission checklist
+# HCLTech Final Submission Checklist
 
-- [x] **Project No. 2 — Customer Segmentation using RFM** — Selected and evidenced by uploaded project-list workbook (PASS)
-- [x] **RFM segment coverage** — 5 segments; 93,358 customer identities (PASS)
-- [x] **Manual check 20 customers** — Independent recomputation equals exported metrics/labels for all 20 (PASS)
-- [x] **Segment size and revenue** — CSV and dashboard/report outputs present (PASS)
-- [x] **Problem statement and KPI definitions** — Problem statement and KPI documentation included (PASS)
-- [x] **ER/star-schema diagram** — Mermaid ER diagram and architecture diagram included (PASS)
-- [x] **Python cleaning script/notebook** — Pipeline scripts and full notebook included (PASS)
-- [ ] **Oracle SQL scripts: DDL/load/queries/views** — Templates included; Oracle runtime not available / not executed (PARTIAL)
-- [ ] **Power BI .pbix with slicers/drill-down** — PBIX and 3-page PDF included; slicer validation documented; drill-down needs evaluator/demo confirmation (PARTIAL)
-- [x] **Data-quality report** — 444 exceptions recorded; QA report included (PASS)
-- [x] **Insights summary** — Final project report and notebook insights included (PASS)
-- [x] **README** — Present and updated in package (PASS)
-- [ ] **GitHub repository** — URL provided; publication not verified from the uploaded files (PENDING)
-- [ ] **Demo video** — Script/checklist included; video recording absent (PENDING)
+## Included
+- [x] Project No. 2 — Customer Segmentation using RFM.
+- [x] Tie-preserving RFM scoring and customer-level export.
+- [x] Six non-empty segments and reconciled count/value summary.
+- [x] 20-customer source reconciliation: 20/20 PASS for four RFM input metrics.
+- [x] Validation script, sample and result CSV.
+- [x] Formatted Excel RFM workbook.
+- [x] Interactive Streamlit dashboard source.
+- [x] SQLite SQL, Oracle SQL templates, diagrams, documentation, tests and presentation.
+- [x] Corrected final project report (DOCX and PDF).
 
-Do not describe PARTIAL or PENDING rows as completed. Before final upload: populate the GitHub repository, execute Oracle scripts if Oracle is required, confirm Power BI drill-down behavior in the PBIX, and record the requested demo video.
+## Outstanding / not claimed complete
+- [ ] Native Power BI PBIX: not included.
+- [ ] Oracle execution: templates only; no Oracle execution evidence.
+- [ ] Demo video: script included; recording not completed.
+- [ ] Latest package changes pushed to GitHub: not confirmed.
+- [ ] Full ETL rerun from raw Olist data within this archive: raw data/database excluded.
+
+The retained Power BI PDF is a legacy five-segment export and must not be presented as current six-segment RFM evidence.

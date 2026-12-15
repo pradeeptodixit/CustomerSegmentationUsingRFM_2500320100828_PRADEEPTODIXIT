@@ -1,15 +1,15 @@
 Requirement,Evidence / status detail,Status
-Project No. 2 — Customer Segmentation using RFM,Selected and evidenced by uploaded project-list workbook,PASS
-RFM segment coverage,"5 segments; 93,358 customer identities",PASS
-Manual check 20 customers,Independent recomputation equals exported metrics/labels for all 20,PASS
-Segment size and revenue,CSV and dashboard/report outputs present,PASS
-Problem statement and KPI definitions,Problem statement and KPI documentation included,PASS
-ER/star-schema diagram,Mermaid ER diagram and architecture diagram included,PASS
-Python cleaning script/notebook,Pipeline scripts and full notebook included,PASS
-Oracle SQL scripts: DDL/load/queries/views,Templates included; Oracle runtime not available / not executed,PARTIAL
-Power BI .pbix with slicers/drill-down,PBIX and 3-page PDF included; slicer validation documented; drill-down needs evaluator/demo confirmation,PARTIAL
-Data-quality report,444 exceptions recorded; QA report included,PASS
-Insights summary,Final project report and notebook insights included,PASS
-README,Present and updated in package,PASS
-GitHub repository,URL provided; publication not verified from the uploaded files,PENDING
-Demo video,Script/checklist included; video recording absent,PENDING
+Project No. 2 — Customer Segmentation using RFM,Confirmed from uploaded ABES workbook,VERIFIED
+Python RFM scoring,Average-percentile tie-preserving scoring source and customer export included,VERIFIED_ON_EXPORT
+SQL NTILE and aggregates,Oracle templates included; not executed on Oracle,TEMPLATE_ONLY
+At least four segments,Six non-empty segments in customer export,VERIFIED_ON_EXPORT
+One-order customers,90,557 one-order identities in supplied export,VERIFIED_ON_EXPORT
+Refund handling,No dedicated complete refund transaction table; cancellations are not refunds,LIMITATION_DOCUMENTED
+Ties,Equal metric values share scores under average percentile ranking,VERIFIED_ON_EXPORT
+20-customer source reconciliation,20/20 PASS for frequency, last purchase timestamp, recency and monetary value,SOURCE_SAMPLE_PASS
+Segment size and revenue,Current Streamlit dashboard source and segment CSV/Excel included; Power BI PDF is legacy,PARTIAL
+Excel analysis workbook,Four-sheet RFM workbook included,INCLUDED
+Power BI dashboard,No native PBIX; PDF export is an older five-segment model,PARTIAL
+Oracle SQL,Templates only; not Oracle-executed,NOT_EXECUTED
+Demo video,Recording script included; no video file,NOT_RECORDED
+GitHub repository,Public URL listed; latest package changes not confirmed pushed,USER_ACTION_REQUIRED

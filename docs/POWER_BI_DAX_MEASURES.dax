@@ -6,3 +6,11 @@ Freight BRL = DIVIDE(SUM(fact_order_items[freight_value_cents]), 100)
 Average Order Value BRL = DIVIDE([Item Revenue BRL], [Orders])
 Average Review Score = AVERAGE(fact_reviews[review_score])
 Delivered Orders = CALCULATE([Orders], fact_orders[order_status] = "delivered")
+
+-- Import reports/rfm/customer_rfm.csv as rfm_customer_segments.
+-- Set Monetary to Decimal Number in Power Query before using SUM.
+RFM Customers = DISTINCTCOUNT(rfm_customer_segments[customer_unique_id])
+RFM Item Revenue BRL = SUM(rfm_customer_segments[Monetary])
+RFM Segment Count = DISTINCTCOUNT(rfm_customer_segments[Segment])
+RFM Average Frequency = AVERAGE(rfm_customer_segments[Frequency])
+RFM Average Recency Days = AVERAGE(rfm_customer_segments[Recency_Days])
